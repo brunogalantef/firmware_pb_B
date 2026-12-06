@@ -1,20 +1,33 @@
-#ifndef SERVO_SENSOR_H
-#define SERVO_SENSOR_H
+#ifndef SERVOS_H
+#define SERVOS_H
 
-// Configura o servo. Chamar uma vez no setup().
+// ---------- Servo do sensor ----------
 void ServoSensorInit();
-
-// Define o destino (graus) e a velocidade (ms de espera por grau).
-// Não bloqueia: só anota o destino.
-void MoverServoSensor(int ang, int atraso);
-
-// Dá os passos necessários. Chamar a cada volta do loop().
+void MoverServoSensor(int ang, int atraso);   // atraso = ms por grau
 void AtualizarServoSensor();
-
-// Posição atual do servo, em graus.
-int ServoSensorPosicao();
-
-// true se o servo já chegou ao destino.
+int  ServoSensorPosicao();
 bool ServoSensorChegou();
+
+// ---------- Braço (2 servos) ----------
+// Índice 0 = bigServo, índice 1 = miniServoGarra
+void BracoInit();
+
+// Cada servo com sua velocidade
+void MoverBraco(int ang1, int ang2, int atraso1, int atraso2);
+
+// Mesma velocidade para os dois
+void MoverBraco(int ang1, int ang2, int atraso);
+
+// Move só um servo, sem mexer no alvo do outro
+void MoverServoBraco(int indice, int ang, int atraso);
+
+void AtualizarBraco();
+int  BracoPosicao(int indice);
+bool BracoServoChegou(int indice);
+bool BracoChegou();   // true quando os dois chegaram
+
+// ---------- Conveniência ----------
+// Atualiza o servo do sensor e o braço
+void AtualizarServos();
 
 #endif
